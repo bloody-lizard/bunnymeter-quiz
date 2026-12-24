@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7edf5">
+  <meta name="description" content="Ответь на вопросы о своих привычках и характере, чтобы узнать, какой ты кролик.">
+  <title>Кроликометр — Узнай своего внутреннего кролика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="fur-bg" aria-hidden="true"></canvas>
+
+  <div class="top-ctl" id="top-ctl">
+    <button class="orb gear-btn" id="b-gear" type="button" aria-label="Настройки" aria-expanded="false" aria-controls="settings-menu">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-gear" x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#fff" />
+            <stop offset="100%" stop-color="#e5dcff" />
+          </linearGradient>
+        </defs>
+        <path d="M16.9 3.8a3.2 3.2 0 0 1 6.2 0l.4 1.8a2.5 2.5 0 0 0 3.5 1.5l1.7-.9a3.2 3.2 0 0 1 4.4 4.4l-.9 1.7a2.5 2.5 0 0 0 1.5 3.5l1.8.4a3.2 3.2 0 0 1 0 6.2l-1.8.4a2.5 2.5 0 0 0-1.5 3.5l.9 1.7a3.2 3.2 0 0 1-4.4 4.4l-1.7-.9a2.5 2.5 0 0 0-3.5 1.5l-.4 1.8a3.2 3.2 0 0 1-6.2 0l-.4-1.8a2.5 2.5 0 0 0-3.5-1.5l-1.7.9a3.2 3.2 0 0 1-4.4-4.4l.9-1.7a2.5 2.5 0 0 0-1.5-3.5l-1.8-.4a3.2 3.2 0 0 1 0-6.2l1.8-.4a2.5 2.5 0 0 0 1.5-3.5l-.9-1.7a3.2 3.2 0 0 1 4.4-4.4l1.7.9a2.5 2.5 0 0 0 3.5-1.5l.4-1.8Z" fill="url(#g-gear)" stroke="#5c4d73" stroke-width="2.6" stroke-linejoin="round" />
+        <circle cx="20" cy="20" r="5.6" fill="#ff9ebb" stroke="#5c4d73" stroke-width="2.6" />
+        <circle cx="18.3" cy="18.3" r="1.5" fill="#fff" opacity=".85" />
+      </svg>
+    </button>
+
+    <div class="orb-menu" id="settings-menu" aria-hidden="true" inert>
+      <button class="orb sub-orb" id="b-theme" type="button" aria-label="Сменить тему"></button>
+      <button class="orb sub-orb" id="b-lang" type="button" aria-label="Сменить язык"></button>
+    </div>
+  </div>
+
+  <main class="app">
+    <section class="scr act" id="s-start" aria-labelledby="ui-title">
+      <div class="badge" id="ui-badge"></div>
+
+      <!-- Rabbit icon: Twemoji by jdecked, CC BY 4.0: https://github.com/jdecked/twemoji -->
+      <img
+        class="mascot"
+        src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@v17.0.3/assets/svg/1f430.svg"
+        alt="Rabbit"
+        width="124"
+        height="124"
+        loading="eager"
+        decoding="async"
+      >
+
+      <h1 id="ui-title"></h1>
+      <p class="sub" id="ui-sub"></p>
+
+      <div class="modes" id="modes" aria-label="Режим теста">
+        <button class="pill sel" type="button" data-count="20" id="ui-m20" aria-pressed="true"></button>
+        <button class="pill" type="button" data-count="50" id="ui-m50" aria-pressed="false"></button>
+      </div>
+
+      <button class="btn" id="b-start" type="button"></button>
+    </section>
+
+    <section class="scr" id="s-quiz" aria-labelledby="q-txt" aria-hidden="true">
+      <div>
+        <div class="meta">
+          <span id="q-cnt"></span>
+          <span id="q-pct">0%</span>
+        </div>
+        <div class="track" role="progressbar" aria-label="Прогресс теста" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="fill" id="p-fill"></div>
+        </div>
+      </div>
+
+      <div class="qbox">
+        <h2 class="qtxt" id="q-txt" aria-live="polite"></h2>
+      </div>
+
+      <div class="opts" id="opts"></div>
+
+      <div class="foot">
+        <button class="ghost" id="b-prev" type="button" disabled></button>
+        <span class="hint" id="ui-hint"></span>
+      </div>
+    </section>
+
+    <section class="scr" id="s-res" aria-labelledby="r-tit" aria-hidden="true">
+      <div class="res">
+        <span class="tag" id="r-tag"></span>
+        <div class="imgw">
+          <img id="r-img" alt="" crossorigin="anonymous">
+        </div>
+        <h2 class="rtitle" id="r-tit"></h2>
+        <div class="traits" id="r-tr"></div>
+        <p class="rdesc" id="r-dsc"></p>
+        <div class="acts">
+          <button class="btn" id="b-rst" type="button"></button>
+          <button class="btn2" id="b-cpy" type="button"></button>
+          <button class="btn2" id="b-shot" type="button"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>Для прохождения теста необходимо включить JavaScript.</noscript>
+</body>
+</html>
