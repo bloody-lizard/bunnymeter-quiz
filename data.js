@@ -1,4 +1,4 @@
-/* Bunnymeter — application logic */
+/* Bunnymeter — data */
 'use strict';
 
 const QUESTIONS=[
@@ -3054,7 +3054,7 @@ const QUESTIONS=[
   ]
 ];
 
-const U=id=>`https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1080&auto=format&fit=crop&ixlib=rb-4.1.0`;
+const U=id=>/^(https?:\/\/|images\/|\.\/|\/)/.test(id)?id:`https://images.unsplash.com/photo-${id}?fm=jpg&q=80&w=1080&auto=format&fit=crop&ixlib=rb-4.1.0`;
 
 const RABBITS=[
   [
@@ -3083,7 +3083,11 @@ const RABBITS=[
     ],
     "Ты - воплощение нежности и домашнего тепла. Рядом с тобой любой стресс тает, как пломбир на солнце. Ты ценишь комфорт, вкусную еду и душевные разговоры под пледом.",
     "You are pure tenderness and homey warmth. Around you, stress melts like ice cream in the sun. You treasure comfort, good food, and heartfelt talks under a blanket.",
-    "1687667326821-32409c5f2331"
+    "https://upload.wikimedia.org/wikipedia/commons/6/66/Holland_Lop_Bunny_Standing_On_Her_Back_Feet.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BB%D0%BB%D0%B0%D0%BD%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%B2%D0%B8%D1%81%D0%BB%D0%BE%D1%83%D1%85%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Holland_Lop"
+    ]
   ],
   [
     "Нидерландский карликовый кролик",
@@ -3111,7 +3115,11 @@ const RABBITS=[
     ],
     "Маленький, да удаленький! В тебе кипит океан любопытства и жизнелюбия. Ты первым узнаёшь все новости, обожаешь приключения и заряжаешь окружающих своим драйвом.",
     "Small in size, huge in spirit! You bubble with curiosity and zest for life. Always the first to hear the news, you love adventures and energize everyone around you.",
-    "1705903448449-a28353f07465"
+    "https://upload.wikimedia.org/wikipedia/commons/5/5f/Rabbit-with-grass.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%80%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Netherland_Dwarf_rabbit"
+    ]
   ],
   [
     "Ангорский пуховый кролик",
@@ -3139,7 +3147,11 @@ const RABBITS=[
     ],
     "Ты - настоящее произведение искусства! Ценишь эстетику, красоту и бережное отношение к себе. Иногда любишь слегка подраматизировать, но тебе это прощают за невероятное обаяние.",
     "You are a living work of art! You appreciate beauty, aesthetics, and gentle care. You may enjoy a touch of drama now and then, effortlessly forgiven for your irresistible charm.",
-    "1606943095470-ad5e7de28dd9"
+    "https://upload.wikimedia.org/wikipedia/commons/8/88/Fluffy_white_bunny_rabbit.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B3%D0%BE%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Angora_rabbit"
+    ]
   ],
   [
     "Белый великан",
@@ -3167,7 +3179,11 @@ const RABBITS=[
     ],
     "У тебя огромная, светлая душа и невероятное спокойствие. Друзья знают, что на тебя всегда можно положиться. Ты не суетишься по пустякам и даришь всем чувство защищённости.",
     "You have a huge, bright soul and remarkable serenity. Friends know they can always count on you. You never sweat the small stuff and make everyone feel safe.",
-    "1585110396000-c9ffd4e4b308"
+    "https://upload.wikimedia.org/wikipedia/commons/3/34/Lapin_geant_des_flandres.JPG",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D1%8C%D0%B3%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D0%BB%D0%B0%D0%BD%D0%B4%D1%80",
+      "https://en.wikipedia.org/wiki/Flemish_Giant_rabbit"
+    ]
   ],
   [
     "Пятнистый бабочка",
@@ -3195,7 +3211,11 @@ const RABBITS=[
     ],
     "С тобой никогда не бывает скучно! Твоя оригинальность и дружелюбие притягивают людей как магнит. Ты умеешь превратить даже обычный вторник в маленький праздник.",
     "Life with you is never dull! Your originality and friendliness attract people like a magnet. You can turn even an ordinary Tuesday into a mini celebration.",
-    "1517750199383-5442eaf9e041"
+    "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nemecky_oborovity_strakos.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B1%D0%BE%D1%87%D0%BA%D0%B0_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Checkered_Giant_rabbit"
+    ]
   ],
   [
     "Дикий лесной кролик",
@@ -3223,7 +3243,11 @@ const RABBITS=[
     ],
     "Ты ценишь личную свободу, тишину и собственные маршруты. Тебе не нужна шумная толпа, чтобы чувствовать себя счастливым - достаточно свежего ветра и новых горизонтов.",
     "You value personal freedom, quietude, and blazing your own trails. You do not need a noisy crowd to be happy - fresh wind and open horizons are all you need.",
-    "1754531255448-9ba1ecf08fc0"
+    "https://upload.wikimedia.org/wikipedia/commons/5/51/Rabbit_checking_out_a_Thistle_-_Flickr_-_Becky_Matsubara.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BC%D0%B5%D1%80%D0%B8%D0%BA%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B5_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%B8",
+      "https://en.wikipedia.org/wiki/Cottontail_rabbit"
+    ]
   ],
   [
     "Французский баран",
@@ -3251,7 +3275,11 @@ const RABBITS=[
     ],
     "Твоему спокойствию позавидуют мудрецы. Ты никуда не торопишься, умеешь находить радость в мелочах и знаешь главный секрет счастья: вовремя поесть и сладко вздремнуть.",
     "Even sages envy your calm. You never rush, find joy in small details, and know the ultimate secret of happiness: eat on time and take a sweet nap.",
-    "1650290145779-e05602773fc7"
+    "https://upload.wikimedia.org/wikipedia/commons/8/8e/Loprabbit.JPG",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%A4%D1%80%D0%B0%D0%BD%D1%86%D1%83%D0%B7%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%B0%D1%80%D0%B0%D0%BD_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/French_Lop"
+    ]
   ],
   [
     "Рыжий новозеландский кролик",
@@ -3279,7 +3307,11 @@ const RABBITS=[
     ],
     "Ты словно лучик весеннего солнца! В тебе идеально сочетаются активность и дружелюбие. Ты любишь вкусную еду, прогулки и искренние эмоции без лишних сложностей.",
     "You are like a ray of spring sunshine! Energy and warmth blend effortlessly in you. You love good food, outdoor walks, and genuine emotions without overcomplicating things.",
-    "1792183768479-2696aeac667f"
+    "https://upload.wikimedia.org/wikipedia/commons/0/0a/Kaninchen1.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%9D%D0%BE%D0%B2%D0%BE%D0%B7%D0%B5%D0%BB%D0%B0%D0%BD%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/New_Zealand_rabbit"
+    ]
   ],
   [
     "Серебристый шиншилловый",
@@ -3307,7 +3339,11 @@ const RABBITS=[
     ],
     "Ты умеешь замечать детали, мимо которых проходят остальные. В твоей голове всегда рождаются интересные идеи, а твоя вежливость и проницательность вызывают искреннее уважение.",
     "You notice subtle details others miss. Fascinating ideas are always brewing in your mind, and your courtesy and insight earn genuine admiration.",
-    "1742299807163-0ea0e6055c21"
+    "https://upload.wikimedia.org/wikipedia/commons/6/65/Domestic_Chinchilla_rabbit.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%A8%D0%B8%D0%BD%D1%88%D0%B8%D0%BB%D0%BB%D0%B0_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Chinchilla_rabbit"
+    ]
   ],
   [
     "Малыш хотот",
@@ -3335,7 +3371,11 @@ const RABBITS=[
     ],
     "Ты рождён сиять! Даже когда просто пьёшь чай, делаешь это так, словно снимаешься в кино. Твоя харизма и чувство юмора делают тебя незабываемым.",
     "You were born to shine! Even sipping tea looks like a scene from a classic film when you do it. Your charisma and wit make you unforgettable.",
-    "1511542229800-663a99ca1817"
+    "https://upload.wikimedia.org/wikipedia/commons/d/dc/DH_CR.jpeg",
+    [
+      "https://en.wikipedia.org/wiki/Dwarf_Hotot",
+      "https://en.wikipedia.org/wiki/Dwarf_Hotot"
+    ]
   ],
   [
     "Львиноголовый кролик",
@@ -3363,7 +3403,11 @@ const RABBITS=[
     ],
     "Твоя яркая натура видна издалека! В тебе сочетаются смелость первооткрывателя и артистичный темперамент. Ты легко увлекаешь других своими идеями и не боишься выделяться.",
     "Your vivid personality shines from afar! You combine the daring of a pioneer with an artistic temperament, inspiring others and never fearing to stand out.",
-    "1742177026965-8486196132bf"
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Lionhead_rabbit_Dobby.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%9B%D1%8C%D0%B2%D0%B8%D0%BD%D0%BE%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Lionhead_rabbit"
+    ]
   ],
   [
     "Королевский рекс",
@@ -3391,7 +3435,11 @@ const RABBITS=[
     ],
     "Ты ценишь гармонию, такт и качество во всём. Твоя сдержанная элегантность притягивает людей, а внутреннее спокойствие помогает красиво выходить из любых ситуаций.",
     "You prize harmony, tact, and quality in everything. Your understated elegance draws people in, while your inner calm helps you handle any situation gracefully.",
-    "1559214369-a6b1d7919865"
+    "https://upload.wikimedia.org/wikipedia/commons/7/7c/Broken_Castor_Rex_Rabbit.JPG",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%BA%D1%81_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Rex_rabbit"
+    ]
   ],
   [
     "Бельгийский заяц",
@@ -3419,7 +3467,11 @@ const RABBITS=[
     ],
     "Ты создан для высоких скоростей и больших целей! Рутина точно не для тебя: тебе важны динамика, свежие вызовы и ощущение ветра перемен.",
     "You are built for high speeds and bold goals! Routine is definitely not for you - you thrive on momentum, fresh challenges, and the wind of change.",
-    "1628004968420-aae2331f98d2"
+    "https://upload.wikimedia.org/wikipedia/commons/9/9c/Hasenkaninchen.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%BB%D1%8C%D0%B3%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D1%8F%D1%86",
+      "https://en.wikipedia.org/wiki/Belgian_Hare"
+    ]
   ],
   [
     "Калифорнийский кролик",
@@ -3447,7 +3499,11 @@ const RABBITS=[
     ],
     "Ты умеешь найти общий язык с кем угодно! Твоя сила в искреннем интересе к людям, умении поддержать беседу и создать вокруг себя атмосферу доверия.",
     "You can find common ground with anyone! Your gift lies in genuine curiosity about people, warm conversation, and building an atmosphere of trust.",
-    "1761376397827-36a10654adee"
+    "https://upload.wikimedia.org/wikipedia/commons/0/06/Kr%C3%B3liki_kalifornijskie_666.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D0%BB%D0%B8%D1%84%D0%BE%D1%80%D0%BD%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Californian_rabbit"
+    ]
   ],
   [
     "Немецкий пегий великан",
@@ -3475,7 +3531,11 @@ const RABBITS=[
     ],
     "В тебе живут и тяга к новым горизонтам, и любовь к уютным посиделкам у костра. Ты с радостью поддержишь любую поездку, если рядом верные друзья.",
     "Both wanderlust and a love for cozy campfire nights live inside you. You gladly jump into any road trip as long as loyal friends are along for the ride.",
-    "1761024404495-f49b244caf47"
+    "https://upload.wikimedia.org/wikipedia/commons/a/a7/Nemecky_oborovity_strakos.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B1%D0%BE%D1%87%D0%BA%D0%B0_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Checkered_Giant_rabbit"
+    ]
   ],
   [
     "Карликовый гермелин",
@@ -3503,7 +3563,11 @@ const RABBITS=[
     ],
     "Тебе прекрасно наедине со своими мыслями, книгами и мечтами. Ты бережёшь внутренний покой, тонко чувствуешь красоту и открываешься только самым проверенным людям.",
     "You feel wonderful alone with your thoughts, books, and daydreams. You guard your inner peace, sense subtle beauty, and open up only to your most trusted circle.",
-    "1591561582301-7ce6588cc286"
+    "https://upload.wikimedia.org/wikipedia/commons/a/a7/Rabbit_-_Polish_breed_-_White_with_Red_Eyes_-_from_Japan.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Polish_rabbit"
+    ]
   ],
   [
     "Американский кролик",
@@ -3531,7 +3595,11 @@ const RABBITS=[
     ],
     "Ты умеешь сохранять спокойствие, когда вокруг всё меняется. На тебя можно положиться: ты не обещаешь лишнего, зато внимательно относишься к тому, что действительно важно.",
     "You stay grounded when everything around you changes. People can count on you: you do not make empty promises, and you care about what truly matters.",
-    "1585110396000-c9ffd4e4b308"
+    "https://upload.wikimedia.org/wikipedia/commons/8/86/RabbitAmericanWhite.jpg",
+    [
+      "https://en.wikipedia.org/wiki/American_rabbit",
+      "https://en.wikipedia.org/wiki/American_rabbit"
+    ]
   ],
   [
     "Американский соболь",
@@ -3559,7 +3627,11 @@ const RABBITS=[
     ],
     "Ты не стремишься быть в центре внимания, но многое замечаешь. В тебе сочетаются самостоятельность, хороший вкус и умение видеть красоту в неброских вещах.",
     "You do not need to be the center of attention, yet you notice a lot. Independence, good taste, and an eye for understated beauty come naturally to you.",
-    "1559214369-a6b1d7919865"
+    "https://upload.wikimedia.org/wikipedia/commons/7/78/American_Sable.png",
+    [
+      "https://en.wikipedia.org/wiki/American_Sable",
+      "https://en.wikipedia.org/wiki/American_Sable"
+    ]
   ],
   [
     "Беверен",
@@ -3587,7 +3659,11 @@ const RABBITS=[
     ],
     "Тебе нравится движение и ощущение, что впереди ещё много интересного. Ты быстро загораешься новыми идеями, легко включаешься в дела и не боишься менять привычный маршрут.",
     "You love movement and the feeling that there is always something interesting ahead. New ideas excite you, you jump into things quickly, and you are not afraid to take a different route.",
-    "1792183768479-2696aeac667f"
+    "https://images.pexels.com/photos/326012/pexels-photo-326012.jpeg?auto=compress&cs=tinysrgb&w=960",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%B5%D0%B2%D0%B5%D1%80%D0%B5%D0%BD_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Beveren_rabbit"
+    ]
   ],
   [
     "Блан-де-Хотот",
@@ -3615,7 +3691,11 @@ const RABBITS=[
     ],
     "Ты ценишь выразительность без лишнего шума. Тебе нравится, когда каждая деталь на своём месте, а индивидуальность проявляется не громкими жестами, а точными акцентами.",
     "You appreciate expression without unnecessary noise. You like every detail to feel intentional, and you show your individuality through thoughtful accents rather than grand gestures.",
-    "1511542229800-663a99ca1817"
+    "https://upload.wikimedia.org/wikipedia/commons/1/18/Hotot_Rabbit%21.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%91%D0%BB%D0%B0%D0%BD-%D0%B4%D0%B5-%D0%A5%D0%BE%D1%82%D0%BE",
+      "https://en.wikipedia.org/wiki/Blanc_de_Hotot"
+    ]
   ],
   [
     "Британия Петит",
@@ -3643,7 +3723,11 @@ const RABBITS=[
     ],
     "В тебе помещается целая буря энергии. Ты любишь действовать самостоятельно, быстро переключаешься и легко превращаешь обычный день в маленькое приключение.",
     "You have a whole storm of energy packed inside. You enjoy doing things your own way, switch gears quickly, and can turn an ordinary day into a little adventure.",
-    "1705903448449-a28353f07465"
+    "https://upload.wikimedia.org/wikipedia/commons/3/33/Black_Britannia_Petite_Rabbit_zoomed_in_shot.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Britannia_Petite_rabbit",
+      "https://en.wikipedia.org/wiki/Britannia_Petite_rabbit"
+    ]
   ],
   [
     "Шампань д’Аржан",
@@ -3671,7 +3755,11 @@ const RABBITS=[
     ],
     "Ты умеешь сочетать мягкость и внутренний стержень. Тебе близки проверенные ценности, красивые традиции и спокойная уверенность, которой не нужны доказательства.",
     "You combine gentleness with a strong inner core. You appreciate lasting values, beautiful traditions, and a quiet confidence that does not need to prove itself.",
-    "1742299807163-0ea0e6055c21"
+    "https://upload.wikimedia.org/wikipedia/commons/9/9a/Jeuneslapinsargent%C3%A9s.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D0%B8%D1%81%D1%82%D1%8B%D0%B9_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Argent%C3%A9_rabbit"
+    ]
   ],
   [
     "Коричный кролик",
@@ -3699,7 +3787,11 @@ const RABBITS=[
     ],
     "Ты находишь радость в простых вещах: вкусной еде, знакомых голосах и маленьких победах. С тобой легко, потому что ты умеешь ценить настоящее и не усложнять то, что можно прожить с улыбкой.",
     "You find joy in simple things: good food, familiar voices, and small wins. You are easy to be around because you appreciate the present and do not overcomplicate what can be enjoyed with a smile.",
-    "1792183768479-2696aeac667f"
+    "https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=960",
+    [
+      "https://en.wikipedia.org/wiki/Cinnamon_rabbit",
+      "https://en.wikipedia.org/wiki/Cinnamon_rabbit"
+    ]
   ],
   [
     "Голландский кролик",
@@ -3727,7 +3819,11 @@ const RABBITS=[
     ],
     "Ты умеешь создавать ощущение, что каждому здесь есть место. Тебе важны добрые отношения, честность и уютная атмосфера, в которой люди могут быть собой.",
     "You make people feel that everyone belongs. You value kind relationships, honesty, and a welcoming atmosphere where people can be themselves.",
-    "1761376397827-36a10654adee"
+    "https://upload.wikimedia.org/wikipedia/commons/4/48/American_Grand_Champion_Dutch_Rabbit.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%93%D0%BE%D0%BB%D0%BB%D0%B0%D0%BD%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Dutch_rabbit"
+    ]
   ],
   [
     "Английский баран",
@@ -3755,7 +3851,11 @@ const RABBITS=[
     ],
     "В тебе много душевного тепла и терпения. Ты не любишь суету, зато умеешь поддержать, выслушать и дать близким почувствовать, что рядом с тобой безопасно.",
     "You have plenty of warmth and patience. You do not enjoy unnecessary fuss, but you know how to support, listen, and make the people close to you feel safe.",
-    "1650290145779-e05602773fc7"
+    "https://upload.wikimedia.org/wikipedia/commons/0/05/English_Lop.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%B1%D0%B0%D1%80%D0%B0%D0%BD",
+      "https://en.wikipedia.org/wiki/English_Lop"
+    ]
   ],
   [
     "Английский пятнистый",
@@ -3783,7 +3883,11 @@ const RABBITS=[
     ],
     "Тебе трудно долго сидеть на месте — не потому, что ты не умеешь отдыхать, а потому, что мир постоянно подкидывает интересные поводы для движения. Ты любишь быть заметным и привносить в компанию жизнь.",
     "It is hard for you to sit still for long — not because you cannot rest, but because the world keeps offering reasons to move. You enjoy being noticed and bringing life to a group.",
-    "1517750199383-5442eaf9e041"
+    "https://upload.wikimedia.org/wikipedia/commons/8/89/English_Spot_Black.JPG",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D0%B3%D0%BB%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%81%D1%82%D1%8B%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/English_Spot"
+    ]
   ],
   [
     "Флоридский белый",
@@ -3811,7 +3915,11 @@ const RABBITS=[
     ],
     "Ты любишь ясность и понятные правила, но не ради контроля самого по себе. Порядок помогает тебе сосредоточиться, а внимательность к мелочам часто спасает ситуацию.",
     "You like clarity and sensible rules, but not just for the sake of control. Order helps you focus, and your attention to small details often saves the day.",
-    "1585110396000-c9ffd4e4b308"
+    "https://images.pexels.com/photos/1510543/pexels-photo-1510543.jpeg?auto=compress&cs=tinysrgb&w=960",
+    [
+      "https://en.wikipedia.org/wiki/Florida_White",
+      "https://en.wikipedia.org/wiki/Florida_White"
+    ]
   ],
   [
     "Арлекин",
@@ -3839,7 +3947,11 @@ const RABBITS=[
     ],
     "Ты любишь смешивать несочетаемое и находить неожиданные решения. Твоя индивидуальность проявляется в деталях, шутках и идеях, которые другим сначала кажутся странными, а потом становятся любимыми.",
     "You enjoy mixing unexpected things and finding surprising solutions. Your individuality shines through details, humor, and ideas that may seem unusual at first but soon become everyone's favorites.",
-    "1742177026965-8486196132bf"
+    "https://upload.wikimedia.org/wikipedia/commons/a/ae/Harlequin_Rabbits.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%90%D1%80%D0%BB%D0%B5%D0%BA%D0%B8%D0%BD_(%D0%BF%D0%BE%D1%80%D0%BE%D0%B4%D0%B0_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2)",
+      "https://en.wikipedia.org/wiki/Harlequin_rabbit"
+    ]
   ],
   [
     "Гималайский кролик",
@@ -3867,7 +3979,11 @@ const RABBITS=[
     ],
     "Ты не стремишься спорить ради победы. Тебе проще найти общий язык, услышать обе стороны и мягко вернуть разговор к тому, что действительно важно.",
     "You do not argue just to win. You would rather find common ground, hear both sides, and gently bring a conversation back to what really matters.",
-    "1591561582301-7ce6588cc286"
+    "https://upload.wikimedia.org/wikipedia/commons/f/f6/Himalayan_Body_Type.JPG",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BC%D0%B0%D0%BB%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Himalayan_rabbit"
+    ]
   ],
   [
     "Джерси Вули",
@@ -3895,7 +4011,11 @@ const RABBITS=[
     ],
     "У тебя богатый внутренний мир, в котором всегда найдётся место для мечты. Ты ценишь мягкость, красивые мелочи и людей, рядом с которыми не нужно притворяться.",
     "You have a rich inner world with plenty of room for daydreams. You value gentleness, beautiful little things, and people around whom you never have to pretend.",
-    "1606943095470-ad5e7de28dd9"
+    "https://upload.wikimedia.org/wikipedia/commons/0/0c/Jersey_Wooly.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Jersey_Wooly",
+      "https://en.wikipedia.org/wiki/Jersey_Wooly"
+    ]
   ],
   [
     "Паломино",
@@ -3923,7 +4043,11 @@ const RABBITS=[
     ],
     "Ты умеешь заряжать окружающих хорошим настроением, не требуя ничего взамен. Тебе нравятся люди, движение и простые радости, которыми хочется делиться.",
     "You know how to lift the mood without expecting anything in return. You enjoy people, movement, and simple pleasures that are even better when shared.",
-    "1761024404495-f49b244caf47"
+    "https://upload.wikimedia.org/wikipedia/commons/0/0a/PalBuckSide-small.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Palomino_rabbit",
+      "https://en.wikipedia.org/wiki/Palomino_rabbit"
+    ]
   ],
   [
     "Рейнский кролик",
@@ -3951,932 +4075,1039 @@ const RABBITS=[
     ],
     "Ты не очень любишь готовые шаблоны. Тебе интереснее найти собственный путь, добавить необычную деталь и показать миру, что даже привычные вещи можно увидеть по-новому.",
     "You are not a fan of ready-made templates. You would rather find your own path, add an unusual detail, and show that familiar things can be seen in a new way.",
-    "1628004968420-aae2331f98d2"
+    "https://upload.wikimedia.org/wikipedia/commons/5/59/Rhinelander.jpg",
+    [
+      "https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B9%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%BE%D0%BB%D0%B8%D0%BA",
+      "https://en.wikipedia.org/wiki/Rhinelander_rabbit"
+    ]
+  ],
+  [
+    "Американский фаззи-лоп",
+    "American Fuzzy Lop",
+    "Мягкое облачко оптимизма",
+    "Soft Cloud of Optimism",
+    [
+      1,
+      2,
+      3,
+      0,
+      2
+    ],
+    [
+      "Доброта",
+      "Мечтательность",
+      "Уют",
+      "Дружелюбие"
+    ],
+    [
+      "Kindness",
+      "Dreamy",
+      "Cozy",
+      "Friendly"
+    ],
+    "Ты умеешь создавать вокруг себя атмосферу тепла и лёгкости. Люди тянутся к тебе за поддержкой, а самые обычные дни рядом с тобой превращаются в маленькие праздники.",
+    "You create an atmosphere of warmth and ease wherever you go. People come to you for support, and ordinary days turn into little celebrations when you are around.",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Conejillo_de_indias.jpg",
+    [
+      "https://en.wikipedia.org/wiki/American_Fuzzy_Lop",
+      "https://en.wikipedia.org/wiki/American_Fuzzy_Lop"
+    ]
+  ],
+  [
+    "Бежевый кролик",
+    "Beige Rabbit",
+    "Спокойный наблюдатель",
+    "Calm Observer",
+    [
+      2,
+      0,
+      1,
+      3,
+      1
+    ],
+    [
+      "Наблюдательность",
+      "Уравновешенность",
+      "Внимательность",
+      "Терпение"
+    ],
+    [
+      "Observant",
+      "Balanced",
+      "Attentive",
+      "Patient"
+    ],
+    "Ты замечаешь детали, которые пропускают другие, и не спешишь с выводами. Твоя сила — в спокойствии и умении слушать, поэтому рядом с тобой всем становится легче.",
+    "You notice details others miss and never rush to conclusions. Your strength lies in calm and attentive listening, so people feel lighter around you.",
+    "https://upload.wikimedia.org/wikipedia/commons/f/ff/Lustic2.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Beige_rabbit",
+      "https://en.wikipedia.org/wiki/Beige_rabbit"
+    ]
+  ],
+  [
+    "Бланш де Буска",
+    "Blanc de Bouscat",
+    "Благородная простота",
+    "Noble Simplicity",
+    [
+      1,
+      1,
+      0,
+      2,
+      3
+    ],
+    [
+      "Элегантность",
+      "Сдержанность",
+      "Надёжность",
+      "Чувство меры"
+    ],
+    [
+      "Elegant",
+      "Reserved",
+      "Reliable",
+      "Balanced"
+    ],
+    "Ты предпочитаешь качество количеству и умеешь выглядеть уверенно без лишнего шума. Твоя сдержанность — не холодность, а признак внутренней силы и хорошего вкуса.",
+    "You prefer quality over quantity and look confident without making noise. Your reserve is not coldness but a sign of inner strength and good taste.",
+    "https://upload.wikimedia.org/wikipedia/commons/6/68/G%C3%A9ant_blanc_du_Bouscat_femelle_2.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Blanc_de_Bouscat",
+      "https://en.wikipedia.org/wiki/Blanc_de_Bouscat"
+    ]
+  ],
+  [
+    "Голубой кролик Синт-Никласа",
+    "Blue of Sint-Niklaas",
+    "Тихая глубина",
+    "Quiet Depth",
+    [
+      3,
+      0,
+      2,
+      1,
+      2
+    ],
+    [
+      "Глубина",
+      "Загадочность",
+      "Верность",
+      "Спокойствие"
+    ],
+    [
+      "Deep",
+      "Mysterious",
+      "Loyal",
+      "Calm"
+    ],
+    "В тебе есть загадка, которую хочется разгадывать постепенно. Ты не раскрываешь всё сразу, но те, кому доверяешь, знают: на тебя можно положиться.",
+    "There is a mystery to you that people enjoy uncovering slowly. You do not reveal everything at once, but those you trust know they can rely on you.",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9f/BlvSN.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Blue_of_Sint-Niklaas",
+      "https://en.wikipedia.org/wiki/Blue_of_Sint-Niklaas"
+    ]
+  ],
+  [
+    "Бурбонский серый кролик",
+    "Bourbonnais Grey",
+    "Деревенская мудрость",
+    "Countryside Wisdom",
+    [
+      0,
+      1,
+      1,
+      2,
+      3
+    ],
+    [
+      "Практичность",
+      "Спокойствие",
+      "Верность традициям",
+      "Теплота"
+    ],
+    [
+      "Practical",
+      "Grounded",
+      "Traditional",
+      "Warm"
+    ],
+    "Ты ценишь простые и проверенные вещи: вкусный ужин, неспешную беседу и надёжных друзей. В твоём обществе легко почувствовать себя как дома.",
+    "You value simple, proven things: a good dinner, unhurried conversation, and dependable friends. Being around you feels like coming home.",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c9/Lapin-gris-du-bourbonnais_SDA2014.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Bourbonnais_Grey",
+      "https://en.wikipedia.org/wiki/Bourbonnais_Grey"
+    ]
+  ],
+  [
+    "Британский великан",
+    "British Giant",
+    "Большое доброе сердце",
+    "Big Kind Heart",
+    [
+      2,
+      2,
+      0,
+      1,
+      1
+    ],
+    [
+      "Великодушие",
+      "Уверенность",
+      "Забота",
+      "Надёжность"
+    ],
+    [
+      "Generous",
+      "Confident",
+      "Caring",
+      "Reliable"
+    ],
+    "У тебя большая душа и широкие жесты. Ты естественно берёшь на себя ответственность и защищаешь тех, кто слабее, не ожидая награды.",
+    "You have a big heart and generous gestures. You naturally take responsibility and protect those who are weaker without expecting a reward.",
+    "https://upload.wikimedia.org/wikipedia/commons/7/73/British_Giant_rabbit_-_geograph.org.uk_-_163223.jpg",
+    [
+      "https://en.wikipedia.org/wiki/British_Giant_rabbit",
+      "https://en.wikipedia.org/wiki/British_Giant_rabbit"
+    ]
+  ],
+  [
+    "Кашемировый баран",
+    "Cashmere Lop",
+    "Нежная роскошь",
+    "Gentle Luxury",
+    [
+      0,
+      2,
+      3,
+      1,
+      2
+    ],
+    [
+      "Мягкость",
+      "Чувственность",
+      "Уют",
+      "Эмпатия"
+    ],
+    [
+      "Soft",
+      "Sensitive",
+      "Cozy",
+      "Empathetic"
+    ],
+    "Ты умеешь заботиться о других и замечать их настроение без слов. Твоя нежность — это не слабость, а особый талант делать мир вокруг комфортнее.",
+    "You know how to care for others and sense their mood without words. Your gentleness is not weakness but a special talent for making the world more comfortable.",
+    "https://upload.wikimedia.org/wikipedia/commons/c/cf/CashmereLop.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Cashmere_Lop",
+      "https://en.wikipedia.org/wiki/Cashmere_Lop"
+    ]
+  ],
+  [
+    "Континентальный великан",
+    "Continental Giant",
+    "Масштаб мечты",
+    "Larger-Than-Life Dreamer",
+    [
+      2,
+      3,
+      0,
+      0,
+      2
+    ],
+    [
+      "Амбициозность",
+      "Энергия",
+      "Открытость",
+      "Обаяние"
+    ],
+    [
+      "Ambitious",
+      "Energetic",
+      "Open",
+      "Charismatic"
+    ],
+    "Ты мыслишь крупно и не боишься занимать пространство. Твоя энергия заражает окружающих, а смелые идеи у тебя обычно превращаются в реальные планы.",
+    "You think big and are not afraid to take up space. Your energy is contagious, and your bold ideas usually turn into real plans.",
+    "https://upload.wikimedia.org/wikipedia/commons/c/cd/Continental_Giant_rabbit.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Continental_Giant_rabbit",
+      "https://en.wikipedia.org/wiki/Continental_Giant_rabbit"
+    ]
+  ],
+  [
+    "Чешский красный кролик",
+    "Czech Red Rabbit",
+    "Яркий темперамент",
+    "Bright Temperament",
+    [
+      1,
+      2,
+      0,
+      2,
+      1
+    ],
+    [
+      "Страстность",
+      "Смелость",
+      "Прямота",
+      "Энергичность"
+    ],
+    [
+      "Passionate",
+      "Bold",
+      "Direct",
+      "Energetic"
+    ],
+    "Ты живёшь на полную и не любишь полутонов. Твоя прямота подкупает, а огонёк в глазах помогает тебе зажигать даже самое сонное общество.",
+    "You live life to the fullest and dislike half-measures. Your directness is disarming, and the spark in your eyes can wake up even the sleepiest room.",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e3/Czech_Red_Rabbit.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Czech_Red_rabbit",
+      "https://en.wikipedia.org/wiki/Czech_Red_rabbit"
+    ]
+  ],
+  [
+    "Далматин",
+    "Dalmatian Rabbit",
+    "Пятнистый характер",
+    "Spotted Personality",
+    [
+      2,
+      1,
+      0,
+      3,
+      0
+    ],
+    [
+      "Оригинальность",
+      "Любопытство",
+      "Смелость",
+      "Лёгкость"
+    ],
+    [
+      "Original",
+      "Curious",
+      "Bold",
+      "Easygoing"
+    ],
+    "Ты не боишься выделяться и обожаешь новые впечатления. Твоя жизнь похожа на пёструю картину: много красок, неожиданных поворотов и ярких знакомств.",
+    "You are not afraid to stand out and love new experiences. Your life looks like a colourful painting: plenty of shades, surprises, and vivid acquaintances.",
+    "https://upload.wikimedia.org/wikipedia/commons/5/52/Dalmatian_rex_rabbit.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Dalmatian_(rabbit)",
+      "https://en.wikipedia.org/wiki/Dalmatian_(rabbit)"
+    ]
+  ],
+  [
+    "Кролик острова Эндерби",
+    "Enderby Island Rabbit",
+    "Редкая независимость",
+    "Rare Independence",
+    [
+      3,
+      0,
+      0,
+      2,
+      1
+    ],
+    [
+      "Самостоятельность",
+      "Стойкость",
+      "Спокойствие",
+      "Загадочность"
+    ],
+    [
+      "Independent",
+      "Resilient",
+      "Calm",
+      "Mysterious"
+    ],
+    "Ты привык полагаться на себя и сохраняешь хладнокровие в непростых ситуациях. Твоя независимость не отталкивает, а восхищает — с тобой интересно и спокойно.",
+    "You rely on yourself and stay cool in difficult situations. Your independence does not push people away; it impresses them, and you are both interesting and calming to be around.",
+    "https://upload.wikimedia.org/wikipedia/commons/3/31/Enderby_Island_Rabbit_Closeup.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Enderby_Island_rabbit",
+      "https://en.wikipedia.org/wiki/Enderby_Island_rabbit"
+    ]
+  ],
+  [
+    "Фов де Бургонь",
+    "Fauve de Bourgogne",
+    "Солнечный непоседа",
+    "Sunny Busybody",
+    [
+      1,
+      3,
+      0,
+      1,
+      1
+    ],
+    [
+      "Жизнерадостность",
+      "Любопытство",
+      "Общительность",
+      "Оптимизм"
+    ],
+    [
+      "Cheerful",
+      "Curious",
+      "Sociable",
+      "Optimistic"
+    ],
+    "Ты заряжаешь окружающих хорошим настроением и везде находишь что-то интересное. Твоя любознательность и лёгкий нрав делают тебя душой любой компании.",
+    "You charge people with good mood and find something interesting everywhere. Your curiosity and easygoing nature make you the heart of any group.",
+    "https://upload.wikimedia.org/wikipedia/commons/5/5f/GVB_ram.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Fauve_de_Bourgogne",
+      "https://en.wikipedia.org/wiki/Fauve_de_Bourgogne"
+    ]
+  ],
+  [
+    "Фе де Марбург",
+    "Fee de Marbourg",
+    "Тонкая натура",
+    "Delicate Nature",
+    [
+      2,
+      0,
+      3,
+      1,
+      2
+    ],
+    [
+      "Чувствительность",
+      "Элегантность",
+      "Наблюдательность",
+      "Мечтательность"
+    ],
+    [
+      "Sensitive",
+      "Elegant",
+      "Observant",
+      "Dreamy"
+    ],
+    "Ты тонко чувствуешь красоту и настроение момента. Тебе важны гармония и детали, а твоя мечтательность помогает видеть волшебство в повседневности.",
+    "You are finely attuned to beauty and the mood of the moment. Harmony and details matter to you, and your dreaminess helps you see magic in everyday life.",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b2/Marburger_Feh_20061027.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Fee_de_Marbourg",
+      "https://en.wikipedia.org/wiki/Fee_de_Marbourg"
+    ]
+  ],
+  [
+    "Французская ангора",
+    "French Angora",
+    "Воздушное вдохновение",
+    "Airy Inspiration",
+    [
+      0,
+      2,
+      3,
+      0,
+      3
+    ],
+    [
+      "Творческость",
+      "Мягкость",
+      "Мечтательность",
+      "Утончённость"
+    ],
+    [
+      "Creative",
+      "Gentle",
+      "Dreamy",
+      "Refined"
+    ],
+    "Ты обладаешь утончённым вкусом и богатым воображением. В твоём мире много идей, красок и полутонов, а мягкость характера сочетается с удивительной внутренней стойкостью.",
+    "You have refined taste and a rich imagination. Your world is full of ideas, colours, and nuances, while your gentle nature hides surprising inner strength.",
+    "https://upload.wikimedia.org/wikipedia/commons/3/36/FrenchAngora.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Angora_rabbit",
+      "https://en.wikipedia.org/wiki/Angora_rabbit"
+    ]
+  ],
+  [
+    "Немецкий баран",
+    "German Lop",
+    "Уравновешенная сила",
+    "Balanced Strength",
+    [
+      1,
+      1,
+      2,
+      2,
+      1
+    ],
+    [
+      "Надёжность",
+      "Спокойствие",
+      "Доброта",
+      "Основательность"
+    ],
+    [
+      "Reliable",
+      "Calm",
+      "Kind",
+      "Steady"
+    ],
+    "Ты не суетишься по пустякам и умеешь быть опорой для близких. Твоя основательность и ровный характер внушают доверие с первой встречи.",
+    "You do not fuss over trifles and know how to be a pillar for your loved ones. Your steadiness and even temper inspire trust from the first meeting.",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e9/Deutsche_Widder.JPG",
+    [
+      "https://en.wikipedia.org/wiki/German_Lop",
+      "https://en.wikipedia.org/wiki/German_Lop"
+    ]
+  ],
+  [
+    "Готландский кролик",
+    "Gotland Rabbit",
+    "Душа природы",
+    "Free Spirit of Nature",
+    [
+      3,
+      1,
+      0,
+      1,
+      2
+    ],
+    [
+      "Свободолюбие",
+      "Любознательность",
+      "Выносливость",
+      "Простота"
+    ],
+    [
+      "Freedom-loving",
+      "Curious",
+      "Hardy",
+      "Unpretentious"
+    ],
+    "Ты чувствуешь себя лучше всего на просторе и не любишь лишних рамок. Твоя естественность и выносливость помогают тебе легко адаптироваться к любым переменам.",
+    "You feel best with room to roam and dislike unnecessary boundaries. Your naturalness and resilience help you adapt easily to any change.",
+    "https://upload.wikimedia.org/wikipedia/commons/0/01/Gotlandskanin_Vallby.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Gotland_rabbit",
+      "https://en.wikipedia.org/wiki/Gotland_rabbit"
+    ]
+  ],
+  [
+    "Гаванский кролик",
+    "Havana Rabbit",
+    "Тёплый шоколадный характер",
+    "Warm Chocolate Charm",
+    [
+      1,
+      1,
+      2,
+      1,
+      3
+    ],
+    [
+      "Теплота",
+      "Обаяние",
+      "Верность",
+      "Чувственность"
+    ],
+    [
+      "Warm",
+      "Charming",
+      "Loyal",
+      "Sensual"
+    ],
+    "Ты как чашка горячего какао в холодный вечер: согреваешь, успокаиваешь и оставляешь приятное послевкусие. Близкие ценят твою преданность и мягкий юмор.",
+    "You are like a mug of hot cocoa on a cold evening: warming, comforting, and leaving a pleasant aftertaste. Loved ones treasure your loyalty and gentle humour.",
+    "https://upload.wikimedia.org/wikipedia/commons/9/99/OtisHavana.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Havana_rabbit",
+      "https://en.wikipedia.org/wiki/Havana_rabbit"
+    ]
+  ],
+  [
+    "Сатиновая ангора",
+    "Satin Angora",
+    "Шёлковая мечта",
+    "Silky Dream",
+    [
+      0,
+      2,
+      2,
+      0,
+      3
+    ],
+    [
+      "Нежность",
+      "Изящество",
+      "Творческость",
+      "Чувствительность"
+    ],
+    [
+      "Gentle",
+      "Graceful",
+      "Creative",
+      "Sensitive"
+    ],
+    "Ты производишь впечатление чего-то редкого и красивого. В тебе сочетаются мягкость и творческая искра, а твоя чувствительность помогает замечать прекрасное там, где другие видят обыденность.",
+    "You come across as something rare and beautiful. Softness and a creative spark meet in you, and your sensitivity helps you notice beauty where others see the ordinary.",
+    "https://upload.wikimedia.org/wikipedia/commons/9/93/Satinangora.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Angora_rabbit",
+      "https://en.wikipedia.org/wiki/Angora_rabbit"
+    ]
+  ],
+  [
+    "Мини-лоп",
+    "Mini Lop",
+    "Компактное обаяние",
+    "Compact Charm",
+    [
+      1,
+      2,
+      2,
+      1,
+      2
+    ],
+    [
+      "Дружелюбие",
+      "Энергичность",
+      "Любопытство",
+      "Уют"
+    ],
+    [
+      "Friendly",
+      "Energetic",
+      "Curious",
+      "Cozy"
+    ],
+    "Ты компанейский, подвижный и всегда рад новым знакомствам. В тебе много энергии, но при этом ты умеешь создавать вокруг себя атмосферу домашнего тепла.",
+    "You are sociable, lively, and always happy to meet someone new. You have plenty of energy, yet you still create a cosy, homey atmosphere around you.",
+    "https://upload.wikimedia.org/wikipedia/commons/7/79/Mini_Lop_Rabbit_Front_View.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Mini_Lop",
+      "https://en.wikipedia.org/wiki/Mini_Lop"
+    ]
+  ],
+  [
+    "Мини-рекс",
+    "Mini Rex",
+    "Бархатное прикосновение",
+    "Velvet Touch",
+    [
+      1,
+      1,
+      3,
+      0,
+      2
+    ],
+    [
+      "Мягкость",
+      "Элегантность",
+      "Чувственность",
+      "Спокойствие"
+    ],
+    [
+      "Soft",
+      "Elegant",
+      "Sensual",
+      "Calm"
+    ],
+    "Ты умеешь наслаждаться моментом и ценишь приятные тактильные мелочи. Твой мягкий, ровный характер притягивает людей, которым нужно немного тепла и покоя.",
+    "You know how to enjoy the moment and appreciate pleasant little things. Your soft, even temper attracts people who need a little warmth and peace.",
+    "https://upload.wikimedia.org/wikipedia/commons/6/60/Fast_Track%2C_Lilac_Mini_Rex.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Mini_Rex",
+      "https://en.wikipedia.org/wiki/Mini_Rex"
+    ]
+  ],
+  [
+    "Миниатюрный львиный баран",
+    "Miniature Lion Lop",
+    "Маленький лев с добрым сердцем",
+    "Little Lion with a Big Heart",
+    [
+      1,
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      "Смелость",
+      "Обаяние",
+      "Верность",
+      "Игривость"
+    ],
+    [
+      "Brave",
+      "Charming",
+      "Loyal",
+      "Playful"
+    ],
+    "В тебе сочетаются львиная смелость и мягкое обаяние. Ты не боишься отстаивать своё, но делаешь это с улыбкой, поэтому тебе трудно отказать.",
+    "You combine lion-like courage with gentle charm. You are not afraid to stand your ground, but you do it with a smile, which makes you hard to resist.",
+    "https://upload.wikimedia.org/wikipedia/commons/4/49/Barrow_Bunnies_PJ.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Miniature_Lion_Lop",
+      "https://en.wikipedia.org/wiki/Miniature_Lion_Lop"
+    ]
+  ],
+  [
+    "Серебристый лис",
+    "Silver Fox Rabbit",
+    "Хитрый дипломат",
+    "Clever Diplomat",
+    [
+      2,
+      1,
+      1,
+      3,
+      1
+    ],
+    [
+      "Сообразительность",
+      "Тактичность",
+      "Надёжность",
+      "Выдержка"
+    ],
+    [
+      "Clever",
+      "Tactful",
+      "Reliable",
+      "Composed"
+    ],
+    "Ты умеешь находить общий язык с самыми разными людьми и ловко сглаживать острые углы. За твоей дипломатичностью стоят острый ум и умение хранить верность.",
+    "You know how to get along with all sorts of people and smooth over sharp edges. Behind your diplomacy lie a sharp mind and a strong sense of loyalty.",
+    "https://upload.wikimedia.org/wikipedia/en/6/6b/Tasha_the_Silver_Fox_March_2020.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Silver_Fox_rabbit",
+      "https://en.wikipedia.org/wiki/Silver_Fox_rabbit"
+    ]
+  ],
+  [
+    "Серебристая куница",
+    "Silver Marten Rabbit",
+    "Элегантный стратег",
+    "Elegant Strategist",
+    [
+      2,
+      1,
+      1,
+      2,
+      2
+    ],
+    [
+      "Стратегическое мышление",
+      "Сдержанность",
+      "Элегантность",
+      "Целеустремлённость"
+    ],
+    [
+      "Strategic",
+      "Reserved",
+      "Elegant",
+      "Driven"
+    ],
+    "Ты предпочитаешь действовать наверняка и редко говоришь лишнего. Твоя элегантная сдержанность и умение планировать делают тебя сильным союзником и интересным собеседником.",
+    "You prefer to act with certainty and rarely say too much. Your elegant reserve and planning skills make you a strong ally and an interesting companion.",
+    "https://upload.wikimedia.org/wikipedia/en/7/75/Silver_Marten_rabbit.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Silver_Marten_rabbit",
+      "https://en.wikipedia.org/wiki/Silver_Marten_rabbit"
+    ]
+  ],
+  [
+    "Серебристый кролик",
+    "Silver Rabbit",
+    "Сияющая скромность",
+    "Radiant Modesty",
+    [
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      "Скромность",
+      "Доброта",
+      "Уравновешенность",
+      "Чувство прекрасного"
+    ],
+    [
+      "Modest",
+      "Kind",
+      "Balanced",
+      "Aesthetic"
+    ],
+    "Ты не стремишься быть в центре внимания, но тебя невозможно не заметить. Твоя спокойная доброта и чувство прекрасного делают мир вокруг немного светлее.",
+    "You do not seek the spotlight, yet you are impossible not to notice. Your quiet kindness and sense of beauty make the world around you a little brighter.",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Silver_Rabbit.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Silver_rabbit",
+      "https://en.wikipedia.org/wiki/Silver_rabbit"
+    ]
+  ],
+  [
+    "Швейцарская лисица",
+    "Swiss Fox",
+    "Энергичный оригинал",
+    "Energetic Original",
+    [
+      1,
+      3,
+      0,
+      1,
+      2
+    ],
+    [
+      "Активность",
+      "Оригинальность",
+      "Любознательность",
+      "Напористость"
+    ],
+    [
+      "Active",
+      "Original",
+      "Curious",
+      "Driven"
+    ],
+    "Ты любишь движение, новые идеи и нестандартные решения. Твоя напористость сочетается с любопытством, поэтому скучно с тобой точно не бывает.",
+    "You love movement, fresh ideas, and unconventional solutions. Your drive is paired with curiosity, so life is never boring around you.",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Voskonijn-Feh.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Swiss_Fox",
+      "https://en.wikipedia.org/wiki/Swiss_Fox"
+    ]
+  ],
+  [
+    "Сатиновый кролик",
+    "Satin Rabbit",
+    "Гладкий и уверенный",
+    "Smooth and Confident",
+    [
+      2,
+      1,
+      2,
+      2,
+      1
+    ],
+    [
+      "Уверенность",
+      "Элегантность",
+      "Практичность",
+      "Обаяние"
+    ],
+    [
+      "Confident",
+      "Elegant",
+      "Practical",
+      "Charming"
+    ],
+    "Ты производишь впечатление человека, который знает, чего хочет. Твоя уверенность сочетается с практичностью и мягким обаянием, поэтому окружающие чувствуют себя рядом с тобой надёжно.",
+    "You come across as someone who knows what they want. Your confidence blends with practicality and gentle charm, so people feel secure around you.",
+    "https://upload.wikimedia.org/wikipedia/commons/a/af/Satin-Kaninchen_hasenfarbig.JPG",
+    [
+      "https://en.wikipedia.org/wiki/List_of_rabbit_breeds",
+      "https://en.wikipedia.org/wiki/List_of_rabbit_breeds"
+    ]
+  ],
+  [
+    "Мини-сатин",
+    "Mini Satin",
+    "Компактная элегантность",
+    "Compact Elegance",
+    [
+      1,
+      1,
+      2,
+      1,
+      2
+    ],
+    [
+      "Утончённость",
+      "Дружелюбие",
+      "Аккуратность",
+      "Спокойствие"
+    ],
+    [
+      "Refined",
+      "Friendly",
+      "Neat",
+      "Calm"
+    ],
+    "Ты ценишь порядок и гармонию, но при этом остаёшься открытым к людям. В твоей компании легко и спокойно: ты замечаешь красивые детали и умеешь порадовать близких.",
+    "You value order and harmony while staying open to people. Being around you feels easy and calm: you notice beautiful details and know how to delight your loved ones.",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/3_nains_satin_chamois_-_ivoire_-_noir.JPG",
+    [
+      "https://en.wikipedia.org/wiki/List_of_rabbit_breeds",
+      "https://en.wikipedia.org/wiki/List_of_rabbit_breeds"
+    ]
+  ],
+  [
+    "Трианта",
+    "Thrianta",
+    "Огненная увлечённость",
+    "Fiery Passion",
+    [
+      1,
+      2,
+      0,
+      3,
+      1
+    ],
+    [
+      "Увлечённость",
+      "Яркость",
+      "Решительность",
+      "Энергичность"
+    ],
+    [
+      "Passionate",
+      "Vibrant",
+      "Decisive",
+      "Energetic"
+    ],
+    "Ты вкладываешь душу в то, что любишь, и не умеешь делать всё вполсилы. Твоя яркая энергия и решительность вдохновляют окружающих действовать смелее.",
+    "You put your whole heart into what you love and never do things halfway. Your vibrant energy and decisiveness inspire others to act more boldly.",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2d/Thrianta.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Thrianta",
+      "https://en.wikipedia.org/wiki/Thrianta"
+    ]
+  ],
+  [
+    "Трёхцветный голландский кролик",
+    "Tri Coloured Dutch",
+    "Гармония контрастов",
+    "Harmony of Contrasts",
+    [
+      1,
+      2,
+      1,
+      1,
+      2
+    ],
+    [
+      "Многогранность",
+      "Тактичность",
+      "Жизнерадостность",
+      "Баланс"
+    ],
+    [
+      "Versatile",
+      "Tactful",
+      "Cheerful",
+      "Balanced"
+    ],
+    "Ты легко находишь баланс между разными сторонами жизни и умеешь ладить с непохожими людьми. В тебе сочетаются яркость и такт, поэтому ты одинаково хорош в шумной компании и в тихом кругу.",
+    "You easily balance different sides of life and get along with very different people. Brightness and tact coexist in you, so you thrive both in a noisy crowd and in a quiet circle.",
+    "https://upload.wikimedia.org/wikipedia/commons/0/03/Tri-Coloured_Dutch.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Tri_Coloured_Dutch",
+      "https://en.wikipedia.org/wiki/Tri_Coloured_Dutch"
+    ]
+  ],
+  [
+    "Венский кролик",
+    "Vienna Rabbit",
+    "Сияющий аристократ",
+    "Radiant Aristocrat",
+    [
+      2,
+      1,
+      2,
+      2,
+      2
+    ],
+    [
+      "Аристократизм",
+      "Доброжелательность",
+      "Уверенность",
+      "Чувство стиля"
+    ],
+    [
+      "Aristocratic",
+      "Kind-hearted",
+      "Confident",
+      "Stylish"
+    ],
+    "Ты обладаешь врождённым чувством стиля и держишься с достоинством. При этом твоя доброжелательность делает тебя доступным и приятным в общении, а не холодным снобом.",
+    "You have an innate sense of style and carry yourself with dignity. At the same time, your kindness makes you approachable and pleasant to talk to, never a cold snob.",
+    "https://upload.wikimedia.org/wikipedia/commons/2/26/Weisser_Wiener.JPG",
+    [
+      "https://en.wikipedia.org/wiki/Vienna_rabbit",
+      "https://en.wikipedia.org/wiki/Vienna_rabbit"
+    ]
+  ],
+  [
+    "Аляскинский кролик",
+    "Alaska Rabbit",
+    "Элегантная загадка",
+    "Elegant Enigma",
+    [
+      3,
+      0,
+      1,
+      2,
+      1
+    ],
+    [
+      "Загадочность",
+      "Сдержанность",
+      "Наблюдательность",
+      "Стойкость"
+    ],
+    [
+      "Enigmatic",
+      "Reserved",
+      "Observant",
+      "Resilient"
+    ],
+    "Ты не спешишь раскрывать карты и производишь впечатление человека с внутренним стержнем. Твоя сдержанность и наблюдательность помогают тебе видеть суть вещей и людей.",
+    "You do not rush to show your hand and come across as someone with real inner strength. Your reserve and observant nature help you see the essence of things and people.",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7a/Alaska_schwarz.jpg",
+    [
+      "https://en.wikipedia.org/wiki/Alaska_rabbit",
+      "https://en.wikipedia.org/wiki/Alaska_rabbit"
+    ]
+  ],
+  [
+    "Меллерудский кролик",
+    "Mellerud Rabbit",
+    "Северный самобытный характер",
+    "Northern Original",
+    [
+      2,
+      0,
+      1,
+      1,
+      3
+    ],
+    [
+      "Самобытность",
+      "Спокойствие",
+      "Выносливость",
+      "Верность корням"
+    ],
+    [
+      "Original",
+      "Calm",
+      "Hardy",
+      "Grounded"
+    ],
+    "Ты не гонишься за модой и остаёшься верен себе. Твоя спокойная выносливость и самобытность делают тебя надёжным другом и редким, интересным человеком.",
+    "You do not chase trends and stay true to yourself. Your quiet resilience and originality make you a dependable friend and a rare, interesting person.",
+    "https://upload.wikimedia.org/wikipedia/commons/6/68/Mellerud_rabbit.jpeg",
+    [
+      "https://en.wikipedia.org/wiki/Mellerud_rabbit",
+      "https://en.wikipedia.org/wiki/Mellerud_rabbit"
+    ]
   ]
 ];
 
 const UI={
-  ru:{doc:"Кроликометр - Узнай своего внутреннего кролика",badge:"Мягкий психологический тест",title:"Кроликометр",sub:"Ответь на наводящие вопросы о своих привычках, уюте и характере - и узнай, какой ты пушистик из 32 вариантов!",m20:["Экспресс","20 вопросов"],m50:["Глубокий","50 вопросов"],start:"Начать измерение ушек",qCnt:(i,t)=>`Вопрос ${i} из ${t}`,prev:"← Назад",hint:"Выбери подходящий вариант",rst:"Пройти ещё раз",cpy:"Скопировать результат",copied:"Скопировано!",shot:"Скриншот",shotting:"Сохраняю...",shotted:"Сохранено!",share:(n,g)=>`Мой результат в Кроликометре: ${n} (${g})!`},
-  en:{doc:"Bunnymeter - Discover Your Inner Bunny",badge:"Cozy Personality Quiz",title:"Bunnymeter",sub:"Answer thoughtful questions about your habits, coziness, and vibe - and discover which of 32 bunny personalities you truly are!",m20:["Express","20 questions"],m50:["Deep Dive","50 questions"],start:"Start Ear Measurement",qCnt:(i,t)=>`Question ${i} of ${t}`,prev:"← Back",hint:"Pick the option that fits you best",rst:"Take Quiz Again",cpy:"Copy Result",copied:"Copied!",shot:"Screenshot",shotting:"Saving...",shotted:"Saved!",share:(n,g)=>`My Bunnymeter result: ${n} (${g})!`}
+  ru:{doc:"Кроликометр - Узнай своего внутреннего кролика",badge:"Мягкий психологический тест",title:"Кроликометр",sub:"Ответь на наводящие вопросы о своих привычках, уюте и характере - и узнай, какой ты пушистик из 32 вариантов!",m20:["Экспресс","20 вопросов"],m50:["Глубокий","50 вопросов"],start:"Начать измерение ушек",qCnt:(i,t)=>`Вопрос ${i} из ${t}`,prev:"Назад",hint:"Выбери подходящий вариант",rst:"Пройти ещё раз",cpy:"Скопировать результат",copied:"Скопировано!",shot:"Скриншот",shotting:"Сохраняю...",shotted:"Сохранено!",share:(n,g)=>`Мой результат в Кроликометре: ${n} (${g})!`},
+  en:{doc:"Bunnymeter - Discover Your Inner Bunny",badge:"Cozy Personality Quiz",title:"Bunnymeter",sub:"Answer thoughtful questions about your habits, coziness, and vibe - and discover which of 32 bunny personalities you truly are!",m20:["Express","20 questions"],m50:["Deep Dive","50 questions"],start:"Start Ear Measurement",qCnt:(i,t)=>`Question ${i} of ${t}`,prev:"Back",hint:"Pick the option that fits you best",rst:"Take Quiz Again",cpy:"Copy Result",copied:"Copied!",shot:"Screenshot",shotting:"Saving...",shotted:"Saved!",share:(n,g)=>`My Bunnymeter result: ${n} (${g})!`}
 };
-
-const flagSvg=(id,body)=>`<svg viewBox="0 0 40 40" fill="none"><defs><linearGradient id="gs-${id}" x1="12" y1="8" x2="28" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff" stop-opacity=".42"/><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#3d354b" stop-opacity=".14"/></linearGradient><clipPath id="cp-${id}"><circle cx="20" cy="20" r="14.2"/></clipPath></defs><g clip-path="url(#cp-${id})">${body}<circle cx="20" cy="20" r="14.2" fill="url(#gs-${id})"/></g><circle cx="20" cy="20" r="14.2" stroke="#5c4d73" stroke-width="2.6"/></svg>`;
-const ICONS={
-  sun:`<svg viewBox="0 0 40 40" fill="none"><defs><radialGradient id="g-sun" cx="17" cy="17" r="11" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff6cc"/><stop offset="65%" stop-color="#ffd166"/><stop offset="100%" stop-color="#ff9f1c"/></radialGradient></defs><circle cx="20" cy="20" r="8.4" fill="url(#g-sun)" stroke="#5c4d73" stroke-width="2.6"/><circle cx="17.5" cy="17.5" r="2.2" fill="#fff" opacity=".8"/><path d="M20 4.5v3.6M20 31.9v3.6M4.5 20h3.6M31.9 20h3.6M9 9l2.6 2.6M28.4 28.4L31 31M9 31l2.6-2.6M28.4 11.6L31 9" stroke="#5c4d73" stroke-width="2.8" stroke-linecap="round"/></svg>`,
-  moon:`<svg viewBox="0 0 40 40" fill="none"><defs><linearGradient id="g-moon" x1="8" y1="6" x2="32" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f3eeff"/><stop offset="55%" stop-color="#cbbdff"/><stop offset="100%" stop-color="#9b87f5"/></linearGradient></defs><path d="M31.2 25.6A12.8 12.8 0 0 1 14.4 8.8a12.8 12.8 0 1 0 16.8 16.8Z" fill="url(#g-moon)" stroke="#5c4d73" stroke-width="2.6" stroke-linejoin="round"/><path d="M28.5 7.5v4.2M26.4 9.6h4.2" stroke="#ffd166" stroke-width="2.6" stroke-linecap="round"/><circle cx="23.5" cy="15" r="1.4" fill="#ff9ebb"/></svg>`,
-  ru:flagSvg('ru','<rect x="5" y="5" width="30" height="10.2" fill="#fff"/><rect x="5" y="15" width="30" height="10.2" fill="#4682f0"/><rect x="5" y="25" width="30" height="10.2" fill="#ff6b8b"/>'),
-  en:flagSvg('en','<rect x="5" y="5" width="30" height="30" fill="#3563c9"/><path d="M5.5 5.5l29 29M34.5 5.5l-29 29" stroke="#fff" stroke-width="5.6"/><path d="M5.5 5.5l29 29M34.5 5.5l-29 29" stroke="#ff6b8b" stroke-width="2.8"/><path d="M20 5v30M5 20h30" stroke="#fff" stroke-width="8"/><path d="M20 5v30M5 20h30" stroke="#ff6b8b" stroke-width="4.6"/>')
-};
-
-const ELEMENTS = {
-  body: document.body,
-  canvas: document.getElementById('fur-bg'),
-  settings: document.getElementById('top-ctl'),
-  settingsButton: document.getElementById('b-gear'),
-  settingsMenu: document.getElementById('settings-menu'),
-  themeButton: document.getElementById('b-theme'),
-  languageButton: document.getElementById('b-lang'),
-  modeButtons: [...document.querySelectorAll('[data-count]')],
-  startScreen: document.getElementById('s-start'),
-  quizScreen: document.getElementById('s-quiz'),
-  resultScreen: document.getElementById('s-res'),
-  badge: document.getElementById('ui-badge'),
-  title: document.getElementById('ui-title'),
-  subtitle: document.getElementById('ui-sub'),
-  startButton: document.getElementById('b-start'),
-  questionCount: document.getElementById('q-cnt'),
-  questionPercent: document.getElementById('q-pct'),
-  progress: document.getElementById('p-fill'),
-  progressTrack: document.querySelector('.track'),
-  question: document.getElementById('q-txt'),
-  options: document.getElementById('opts'),
-  previousButton: document.getElementById('b-prev'),
-  hint: document.getElementById('ui-hint'),
-  resultTag: document.getElementById('r-tag'),
-  resultImage: document.getElementById('r-img'),
-  resultTitle: document.getElementById('r-tit'),
-  resultTraits: document.getElementById('r-tr'),
-  resultDescription: document.getElementById('r-dsc'),
-  restartButton: document.getElementById('b-rst'),
-  copyButton: document.getElementById('b-cpy'),
-  screenshotButton: document.getElementById('b-shot')
-};
-
-const CRT = '<svg viewBox="0 0 32 32" width="100%" height="100%" fill="none"><path d="M16 7C14 3 10 3 9 5c2 1 4 3 6 4 0-3 1-6 3-7 1 2 0 5-1 7 2-1 5-3 6-4-1-2-5-2-7 2Z" fill="#63d471"/><path d="M11 11c0-2.5 10-2.5 10 0l-3.8 17.5c-.3 1.3-2.1 1.3-2.4 0L11 11Z" fill="#ff8c42"/><path d="M13 14h4m-3 5h4m-3.5 5h2.3" stroke="#e0661e" stroke-width="1.6" stroke-linecap="round"/></svg>';
-
-const STORAGE_KEY = 'bunnymeter.preferences';
-const DEFAULT_PREFERENCES = { language: 'ru', darkMode: false, questionCount: 20 };
-
-function readPreferences() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (!stored || typeof stored !== 'object') return { ...DEFAULT_PREFERENCES };
-
-    return {
-      language: stored.language === 'en' ? 'en' : 'ru',
-      darkMode: Boolean(stored.darkMode),
-      questionCount: stored.questionCount === 50 ? 50 : 20
-    };
-  } catch {
-    return { ...DEFAULT_PREFERENCES };
-  }
-}
-
-const preferences = readPreferences();
-let rebuildFur = () => {};
-
-const state = {
-  language: preferences.language,
-  darkMode: preferences.darkMode,
-  questionCount: preferences.questionCount,
-  questions: [],
-  questionIndex: 0,
-  answers: [],
-  result: null,
-  isAdvancing: false,
-  advanceTimer: null,
-  copyTimer: null,
-  screenshotTimer: null
-};
-
-function savePreferences() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      language: state.language,
-      darkMode: state.darkMode,
-      questionCount: state.questionCount
-    }));
-  } catch {
-    // Storage can be unavailable in private browsing or restricted contexts.
-  }
-}
-
-function showScreen(screenName) {
-  const screens = {
-    start: ELEMENTS.startScreen,
-    quiz: ELEMENTS.quizScreen,
-    result: ELEMENTS.resultScreen
-  };
-
-  Object.entries(screens).forEach(([name, element]) => {
-    const isActive = name === screenName;
-    element.classList.toggle('act', isActive);
-    element.setAttribute('aria-hidden', String(!isActive));
-  });
-}
-
-function getLanguageIndex() {
-  return state.language === 'en' ? 1 : 0;
-}
-
-function setSettingsOpen(isOpen) {
-  ELEMENTS.settings.classList.toggle('open', isOpen);
-  ELEMENTS.settingsButton.setAttribute('aria-expanded', String(isOpen));
-  ELEMENTS.settingsMenu.setAttribute('aria-hidden', String(!isOpen));
-  ELEMENTS.settingsMenu.inert = !isOpen;
-}
-
-function updateModeButtons() {
-  ELEMENTS.modeButtons.forEach((button) => {
-    const isSelected = Number(button.dataset.count) === state.questionCount;
-    button.classList.toggle('sel', isSelected);
-    button.setAttribute('aria-pressed', String(isSelected));
-  });
-}
-
-function applyLocale() {
-  const locale = UI[state.language];
-  const languageIndex = getLanguageIndex();
-
-  document.documentElement.lang = state.language;
-  document.title = locale.doc;
-  ELEMENTS.badge.textContent = locale.badge;
-  ELEMENTS.title.textContent = locale.title;
-  ELEMENTS.subtitle.textContent = locale.sub;
-  ELEMENTS.hint.textContent = locale.hint;
-  ELEMENTS.startButton.textContent = locale.start;
-  ELEMENTS.previousButton.textContent = locale.prev;
-  ELEMENTS.restartButton.textContent = locale.rst;
-  ELEMENTS.copyButton.textContent = locale.cpy;
-  ELEMENTS.screenshotButton.textContent = locale.shot;
-
-  [20, 50].forEach((count) => {
-    const button = document.getElementById(`ui-m${count}`);
-    const [label, detail] = locale[`m${count}`];
-    button.replaceChildren(document.createTextNode(label));
-
-    const detailElement = document.createElement('span');
-    detailElement.textContent = detail;
-    button.append(detailElement);
-  });
-
-  ELEMENTS.settingsButton.setAttribute('aria-label', state.language === 'ru' ? 'Настройки' : 'Settings');
-  ELEMENTS.themeButton.setAttribute('aria-label', state.language === 'ru' ? 'Сменить тему' : 'Toggle theme');
-  ELEMENTS.languageButton.setAttribute('aria-label', state.language === 'ru' ? 'Сменить язык' : 'Change language');
-  ELEMENTS.themeButton.innerHTML = state.darkMode ? ICONS.moon : ICONS.sun;
-  ELEMENTS.languageButton.innerHTML = ICONS[state.language];
-
-  updateModeButtons();
-
-  if (ELEMENTS.quizScreen.classList.contains('act')) {
-    renderQuestion(true);
-  }
-
-  if (ELEMENTS.resultScreen.classList.contains('act') && state.result) {
-    renderResult(state.result);
-  }
-
-  if (ELEMENTS.copyButton.textContent === UI.ru.copied || ELEMENTS.copyButton.textContent === UI.en.copied) {
-    ELEMENTS.copyButton.textContent = locale.cpy;
-  }
-}
-
-function setTheme(isDark) {
-  state.darkMode = isDark;
-  ELEMENTS.body.classList.toggle('dark', isDark);
-  ELEMENTS.themeButton.innerHTML = isDark ? ICONS.moon : ICONS.sun;
-  savePreferences();
-  rebuildFur(isDark);
-}
-
-function shuffle(items) {
-  const shuffled = [...items];
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const randomIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
-  }
-
-  return shuffled;
-}
-
-function createConfetti(x, y) {
-  if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-
-  for (let index = 0; index < 7; index += 1) {
-    const particle = document.createElement('div');
-    const angle = (Math.PI * 2 * index) / 7 + (Math.random() - 0.5) * 0.6;
-    const distance = 65 + Math.random() * 65;
-    const rotation = Math.floor(Math.random() * 360);
-
-    particle.className = 'crt';
-    particle.innerHTML = CRT;
-    particle.style.left = `${x}px`;
-    particle.style.top = `${y}px`;
-    particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
-    particle.style.setProperty('--ty', `${Math.sin(angle) * distance - 32}px`);
-    particle.style.setProperty('--r0', `${rotation}deg`);
-    particle.style.setProperty('--r1', `${rotation + (Math.random() > 0.5 ? 160 : -160)}deg`);
-
-    document.body.append(particle);
-    window.setTimeout(() => particle.remove(), 1200);
-  }
-}
-
-function celebrateEvent(event, target) {
-  const bounds = target?.getBoundingClientRect();
-  const x = Number.isFinite(event?.clientX) && event.clientX !== 0
-    ? event.clientX
-    : bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
-  const y = Number.isFinite(event?.clientY) && event.clientY !== 0
-    ? event.clientY
-    : bounds ? bounds.top + bounds.height / 2 : window.innerHeight / 2;
-
-  createConfetti(x, y);
-}
-
-function renderQuestion(instant = false) {
-  const question = state.questions[state.questionIndex];
-  if (!question) return;
-
-  const languageIndex = getLanguageIndex();
-  const total = state.questions.length;
-  const progress = Math.round((state.questionIndex / total) * 100);
-
-  ELEMENTS.questionCount.textContent = UI[state.language].qCnt(state.questionIndex + 1, total);
-  ELEMENTS.questionPercent.textContent = `${progress}%`;
-  ELEMENTS.progress.style.width = `${progress}%`;
-  ELEMENTS.progressTrack.setAttribute('aria-valuenow', String(progress));
-  ELEMENTS.question.textContent = question[languageIndex];
-  ELEMENTS.question.classList.remove('question-enter');
-
-  if (!instant) {
-    void ELEMENTS.question.offsetWidth;
-    ELEMENTS.question.classList.add('question-enter');
-  }
-
-  const fragment = document.createDocumentFragment();
-
-  question[2].forEach((option, optionIndex) => {
-    const button = document.createElement('button');
-    const number = document.createElement('span');
-    const label = document.createElement('span');
-    const isSelected = state.answers[state.questionIndex] === optionIndex;
-
-    button.type = 'button';
-    button.className = `opt${isSelected ? ' pk' : ''}`;
-    button.disabled = state.isAdvancing;
-    button.setAttribute('aria-pressed', String(isSelected));
-    number.className = 'num';
-    number.textContent = String(optionIndex + 1);
-    label.textContent = option[languageIndex];
-
-    button.append(number, label);
-    button.addEventListener('click', (event) => selectAnswer(optionIndex, event));
-    fragment.append(button);
-  });
-
-  ELEMENTS.options.replaceChildren(fragment);
-  ELEMENTS.previousButton.disabled = state.questionIndex === 0 || state.isAdvancing;
-}
-
-function selectAnswer(optionIndex, event) {
-  if (state.isAdvancing) return;
-
-  const question = state.questions[state.questionIndex];
-  if (!question || !question[2][optionIndex]) return;
-
-  state.answers[state.questionIndex] = optionIndex;
-  state.isAdvancing = true;
-  celebrateEvent(event, event.currentTarget);
-
-  ELEMENTS.options.querySelectorAll('.opt').forEach((button, index) => {
-    const selected = index === optionIndex;
-    button.classList.toggle('pk', selected);
-    button.setAttribute('aria-pressed', String(selected));
-    button.disabled = true;
-  });
-  ELEMENTS.previousButton.disabled = true;
-
-  state.advanceTimer = window.setTimeout(() => {
-    state.isAdvancing = false;
-    state.questionIndex += 1;
-
-    if (state.questionIndex >= state.questions.length) {
-      finishQuiz();
-      return;
-    }
-
-    renderQuestion();
-  }, 220);
-}
-
-function calculateResult() {
-  const totals = [0, 0, 0, 0, 0];
-
-  state.answers.forEach((answerIndex, questionIndex) => {
-    const options = state.questions[questionIndex]?.[2];
-    const values = options?.[answerIndex]?.[2];
-    if (!options?.length || !values) return;
-
-    // Compare each answer with the neutral average for its own question.
-    const averages = totals.map((_, traitIndex) => (
-      options.reduce((sum, option) => sum + option[2][traitIndex], 0) / options.length
-    ));
-
-    values.forEach((value, traitIndex) => {
-      totals[traitIndex] += value - averages[traitIndex];
-    });
-  });
-
-  const maximum = Math.max(...totals.map(Math.abs), 1);
-  const normalized = totals.map((value) => (value / maximum) * 3);
-
-  return RABBITS.reduce((best, rabbit) => {
-    let dotProduct = 0;
-    let normalizedLength = 0;
-    let rabbitLength = 0;
-
-    for (let index = 0; index < normalized.length; index += 1) {
-      dotProduct += normalized[index] * rabbit[4][index];
-      normalizedLength += normalized[index] ** 2;
-      rabbitLength += rabbit[4][index] ** 2;
-    }
-
-    const similarity = dotProduct / (Math.sqrt(normalizedLength * rabbitLength) || 1);
-    return similarity > best.similarity
-      ? { similarity, rabbit }
-      : best;
-  }, { similarity: -Infinity, rabbit: RABBITS[0] }).rabbit;
-}
-
-function renderResult(rabbit) {
-  const languageIndex = getLanguageIndex();
-
-  ELEMENTS.resultTag.textContent = rabbit[2 + languageIndex];
-  ELEMENTS.resultImage.alt = rabbit[languageIndex];
-  ELEMENTS.resultImage.src = U(rabbit[9]);
-  ELEMENTS.resultTitle.textContent = rabbit[languageIndex];
-  ELEMENTS.resultDescription.textContent = rabbit[7 + languageIndex];
-
-  const traits = rabbit[5 + languageIndex].map((trait) => {
-    const chip = document.createElement('span');
-    chip.className = 'chip';
-    chip.textContent = trait;
-    return chip;
-  });
-
-  ELEMENTS.resultTraits.replaceChildren(...traits);
-}
-
-function finishQuiz() {
-  state.result = calculateResult();
-  ELEMENTS.progress.style.width = '100%';
-  ELEMENTS.progressTrack.setAttribute('aria-valuenow', '100');
-  ELEMENTS.questionPercent.textContent = '100%';
-  renderResult(state.result);
-  showScreen('result');
-  celebrateEvent(null, ELEMENTS.resultScreen);
-}
-
-function startQuiz(event) {
-  window.clearTimeout(state.advanceTimer);
-  state.questions = shuffle(QUESTIONS).slice(0, state.questionCount);
-  state.questionIndex = 0;
-  state.answers = [];
-  state.result = null;
-  state.isAdvancing = false;
-
-  renderQuestion(true);
-  showScreen('quiz');
-  celebrateEvent(event, ELEMENTS.startButton);
-}
-
-function goToPreviousQuestion() {
-  if (state.isAdvancing || state.questionIndex === 0) return;
-
-  state.questionIndex -= 1;
-  renderQuestion(true);
-}
-
-function restartQuiz(event) {
-  window.clearTimeout(state.advanceTimer);
-  state.isAdvancing = false;
-  state.result = null;
-  showScreen('start');
-  celebrateEvent(event, ELEMENTS.restartButton);
-}
-
-async function copyResult(event) {
-  if (!state.result) return;
-
-  const locale = UI[state.language];
-  const text = locale.share(
-    ELEMENTS.resultTitle.textContent,
-    ELEMENTS.resultTag.textContent
-  );
-
-  try {
-    if (navigator.clipboard?.writeText && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const temporaryInput = document.createElement('textarea');
-      temporaryInput.value = text;
-      temporaryInput.setAttribute('readonly', '');
-      temporaryInput.style.position = 'fixed';
-      temporaryInput.style.opacity = '0';
-      document.body.append(temporaryInput);
-      temporaryInput.select();
-      const copied = document.execCommand('copy');
-      temporaryInput.remove();
-      if (!copied) throw new Error('Clipboard access is unavailable.');
-    }
-
-    ELEMENTS.copyButton.textContent = locale.copied;
-    celebrateEvent(event, ELEMENTS.copyButton);
-    window.clearTimeout(state.copyTimer);
-    state.copyTimer = window.setTimeout(() => {
-      ELEMENTS.copyButton.textContent = UI[state.language].cpy;
-    }, 1600);
-  } catch (error) {
-    console.error('Unable to copy the result:', error);
-    ELEMENTS.copyButton.textContent = locale.cpy;
-  }
-}
-
-function roundRect(context, x, y, width, height, radius) {
-  context.beginPath();
-  context.roundRect(x, y, width, height, radius);
-}
-
-function drawWrappedText(context, text, centerX, startY, maxWidth, lineHeight) {
-  const words = text.split(/\s+/);
-  const lines = [];
-  let line = '';
-
-  words.forEach((word) => {
-    const candidate = line ? `${line} ${word}` : word;
-    if (line && context.measureText(candidate).width > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = candidate;
-    }
-  });
-
-  if (line) lines.push(line);
-  lines.forEach((content, index) => {
-    context.fillText(content, centerX, startY + index * lineHeight);
-  });
-}
-
-function drawTraitChips(context, traits, centerX, startY, isDark) {
-  const gap = 8;
-  const chipHeight = 30;
-  const maxWidth = 540;
-  const chips = traits.map((trait) => ({
-    text: trait,
-    width: Math.min(context.measureText(trait).width + 26, maxWidth)
-  }));
-  const rows = [];
-  let row = [];
-  let rowWidth = 0;
-
-  chips.forEach((chip) => {
-    const nextWidth = row.length ? rowWidth + gap + chip.width : chip.width;
-    if (row.length && nextWidth > maxWidth) {
-      rows.push(row);
-      row = [chip];
-      rowWidth = chip.width;
-    } else {
-      row.push(chip);
-      rowWidth = nextWidth;
-    }
-  });
-  if (row.length) rows.push(row);
-
-  rows.forEach((traitRow, rowIndex) => {
-    const totalWidth = traitRow.reduce((sum, chip) => sum + chip.width, 0) + gap * (traitRow.length - 1);
-    let x = centerX - totalWidth / 2;
-    const y = startY + rowIndex * (chipHeight + 8);
-
-    traitRow.forEach((chip) => {
-      roundRect(context, x, y, chip.width, chipHeight, 11);
-      context.fillStyle = isDark ? 'rgba(48,40,68,.92)' : 'rgba(255,255,255,.94)';
-      context.fill();
-      context.lineWidth = 1.5;
-      context.strokeStyle = isDark ? '#493c69' : '#ece6fa';
-      context.stroke();
-      context.fillStyle = isDark ? '#f3eefc' : '#3d354b';
-      context.fillText(chip.text, x + chip.width / 2, y + chipHeight / 2, chip.width - 14);
-      x += chip.width + gap;
-    });
-  });
-
-  return rows.length * (chipHeight + 8);
-}
-
-async function createScreenshot() {
-  if (!state.result) return;
-
-  const button = ELEMENTS.screenshotButton;
-  const locale = UI[state.language];
-  const languageIndex = getLanguageIndex();
-  const rabbit = state.result;
-  const isDark = state.darkMode;
-  const width = 720;
-  const height = 760;
-  const pixelRatio = 2;
-  const canvas = document.createElement('canvas');
-
-  button.disabled = true;
-  button.textContent = locale.shotting;
-  setSettingsOpen(false);
-  document.body.classList.add('capturing');
-
-  try {
-    if (document.fonts?.ready) await document.fonts.ready;
-    if (ELEMENTS.resultImage.decode) {
-      await ELEMENTS.resultImage.decode().catch(() => undefined);
-    }
-
-    canvas.width = width * pixelRatio;
-    canvas.height = height * pixelRatio;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Canvas is not supported.');
-
-    context.scale(pixelRatio, pixelRatio);
-    const background = context.createRadialGradient(width * 0.5, height * 0.35, 40, width * 0.5, height * 0.5, width * 0.85);
-    const backgroundColors = isDark
-      ? ['#251e35', '#1a1526', '#120e1c']
-      : ['#f7edf5', '#e9dce9', '#dcd0e3'];
-    backgroundColors.forEach((color, index) => background.addColorStop(index * 0.5, color));
-    context.fillStyle = background;
-    context.fillRect(0, 0, width, height);
-
-    const furCanvas = ELEMENTS.canvas;
-    if (furCanvas.width && furCanvas.height) {
-      const scale = Math.max(width / furCanvas.clientWidth, height / furCanvas.clientHeight);
-      const sourceWidth = furCanvas.clientWidth * scale;
-      const sourceHeight = furCanvas.clientHeight * scale;
-      context.drawImage(furCanvas, (width - sourceWidth) / 2, (height - sourceHeight) / 2, sourceWidth, sourceHeight);
-    }
-
-    const card = { x: 60, y: 44, width: 600, height: 672 };
-    context.save();
-    context.shadowColor = isDark ? 'rgba(8,5,16,.65)' : 'rgba(82,64,112,.22)';
-    context.shadowBlur = 50;
-    context.shadowOffsetY = 18;
-    const cardGradient = context.createRadialGradient(width / 2, height * 0.45, 60, width / 2, height * 0.45, 350);
-    const cardColors = isDark
-      ? ['rgba(34,28,48,.96)', 'rgba(30,24,44,.86)', 'rgba(26,20,38,.55)']
-      : ['rgba(255,255,255,.97)', 'rgba(255,252,255,.88)', 'rgba(255,250,255,.55)'];
-    [0, 0.78, 1].forEach((offset, index) => cardGradient.addColorStop(offset, cardColors[index]));
-    roundRect(context, card.x, card.y, card.width, card.height, 46);
-    context.fillStyle = cardGradient;
-    context.fill();
-    context.restore();
-
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-
-    const tag = rabbit[2 + languageIndex];
-    context.font = '800 14px Nunito, sans-serif';
-    const tagWidth = Math.min(context.measureText(tag).width + 34, 520);
-    roundRect(context, width / 2 - tagWidth / 2, card.y + 34, tagWidth, 32, 16);
-    context.fillStyle = isDark ? 'rgba(169,150,255,.2)' : 'rgba(155,135,245,.16)';
-    context.fill();
-    context.fillStyle = isDark ? '#a996ff' : '#9b87f5';
-    context.fillText(tag, width / 2, card.y + 50, tagWidth - 16);
-
-    const imageSize = 260;
-    const imageX = width / 2 - imageSize / 2;
-    const imageY = card.y + 84;
-    context.save();
-    context.shadowColor = 'rgba(155,135,245,.32)';
-    context.shadowBlur = 28;
-    context.shadowOffsetY = 12;
-    roundRect(context, imageX, imageY, imageSize, imageSize, 26);
-    context.fillStyle = isDark ? '#302844' : '#f8f6ff';
-    context.fill();
-    context.restore();
-
-    const resultImage = ELEMENTS.resultImage;
-    if (resultImage.complete && resultImage.naturalWidth) {
-      context.save();
-      roundRect(context, imageX, imageY, imageSize, imageSize, 26);
-      context.clip();
-      const scale = Math.max(imageSize / resultImage.naturalWidth, imageSize / resultImage.naturalHeight);
-      const drawWidth = resultImage.naturalWidth * scale;
-      const drawHeight = resultImage.naturalHeight * scale;
-      context.drawImage(resultImage, imageX + (imageSize - drawWidth) / 2, imageY + (imageSize - drawHeight) / 2, drawWidth, drawHeight);
-      context.restore();
-    }
-
-    roundRect(context, imageX, imageY, imageSize, imageSize, 26);
-    context.lineWidth = 4;
-    context.strokeStyle = 'rgba(255,255,255,.78)';
-    context.stroke();
-
-    context.fillStyle = isDark ? '#f3eefc' : '#3d354b';
-    context.font = '900 30px Nunito, sans-serif';
-    context.fillText(rabbit[languageIndex], width / 2, imageY + imageSize + 38, 560);
-
-    context.font = '800 13.5px Nunito, sans-serif';
-    const chipsHeight = drawTraitChips(context, rabbit[5 + languageIndex], width / 2, imageY + imageSize + 70, isDark);
-    context.fillStyle = isDark ? '#b3a8c9' : '#7a708c';
-    context.font = '600 15.5px Nunito, sans-serif';
-    drawWrappedText(context, rabbit[7 + languageIndex], width / 2, imageY + imageSize + 70 + chipsHeight + 24, 510, 24);
-
-    const downloadLink = document.createElement('a');
-    const slug = rabbit[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'rabbit-result';
-    downloadLink.download = `bunnymeter-${slug}.png`;
-    downloadLink.href = canvas.toDataURL('image/png');
-    document.body.append(downloadLink);
-    downloadLink.click();
-    downloadLink.remove();
-
-    button.textContent = locale.shotted;
-    celebrateEvent(null, button);
-  } catch (error) {
-    console.error('Unable to create the result screenshot:', error);
-    button.textContent = locale.shot;
-  } finally {
-    document.body.classList.remove('capturing');
-    button.disabled = false;
-    window.clearTimeout(state.screenshotTimer);
-    state.screenshotTimer = window.setTimeout(() => {
-      button.textContent = UI[state.language].shot;
-    }, 1600);
-  }
-}
-
-function initializeBackground() {
-  const canvas = ELEMENTS.canvas;
-  const context = canvas.getContext('2d', { alpha: true });
-  const palettes = [
-    [
-      ['rgba(155,134,168,.88)', 'rgba(232,220,242,.95)', '#fff'],
-      ['rgba(176,132,158,.86)', 'rgba(244,212,228,.95)', '#fff8fb'],
-      ['rgba(146,136,176,.86)', 'rgba(222,214,244,.95)', '#fcfaff'],
-      ['rgba(166,142,158,.86)', 'rgba(238,220,232,.95)', '#fff']
-    ],
-    [
-      ['rgba(38,30,58,.92)', 'rgba(84,68,118,.95)', '#b8a8dc'],
-      ['rgba(48,28,54,.92)', 'rgba(106,66,104,.95)', '#dfb0cf'],
-      ['rgba(34,32,64,.92)', 'rgba(76,72,128,.95)', '#b4b0e6'],
-      ['rgba(44,32,56,.92)', 'rgba(96,72,114,.95)', '#ceb4d8']
-    ]
-  ];
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-  let width = 0;
-  let height = 0;
-  let hairCount = 0;
-  let hairX;
-  let hairY;
-  let hairAngle;
-  let hairVelocity;
-  let hairBaseAngle;
-  let hairScale;
-  let hairPalette;
-  let sprites = [];
-  let pointerX = -999;
-  let pointerY = -999;
-  let pointerVelocityX = 0;
-  let pointerVelocityY = 0;
-  let pointerDown = false;
-  let frameId = 0;
-  let dirty = true;
-
-  function createSprites(isDark) {
-    sprites = palettes[Number(isDark)].map((palette) => {
-      const sprite = Object.assign(document.createElement('canvas'), { width: 26, height: 76 });
-      const spriteContext = sprite.getContext('2d');
-      const strands = [
-        [-4.2, 68, -3.5, 14, 1.9],
-        [-1.4, 73, -1.2, 4, 2.1],
-        [1.6, 71, 2.2, 8, 1.9],
-        [4.1, 66, 4.5, 17, 1.7]
-      ];
-
-      strands.forEach(([offsetX, bottomY, bend, topY, strandWidth]) => {
-        const bottomX = 13 + offsetX;
-        const topX = bottomX + bend;
-        const middleY = (bottomY + topY) / 2;
-        const middleX = bottomX + bend * 0.48;
-        const gradient = spriteContext.createLinearGradient(0, bottomY, 0, topY);
-        palette.forEach((color, index) => gradient.addColorStop(Math.min(index * 0.48, 1), color));
-
-        [
-          [isDark ? 'rgba(10,7,18,.34)' : 'rgba(92,72,110,.16)', 1.2, 2],
-          [gradient, 0, 0]
-        ].forEach(([fill, offsetX2, offsetY2]) => {
-          spriteContext.fillStyle = fill;
-          spriteContext.beginPath();
-          spriteContext.moveTo(bottomX - strandWidth * 0.5 + offsetX2, bottomY);
-          spriteContext.quadraticCurveTo(middleX - strandWidth * 0.28 + offsetX2, middleY, topX + offsetX2 * 0.7, topY + offsetY2);
-          spriteContext.quadraticCurveTo(middleX + strandWidth * 0.28 + offsetX2, middleY, bottomX + strandWidth * 0.5 + offsetX2, bottomY);
-          spriteContext.fill();
-        });
-      });
-
-      return sprite;
-    });
-    dirty = true;
-    scheduleRender();
-  }
-
-  function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
-
-    const spacing = width < 520 ? 11 : 12;
-    const columns = Math.ceil((width + 40) / spacing);
-    const rows = Math.ceil((height + 60) / spacing);
-    hairCount = columns * rows;
-
-    hairX = new Float32Array(hairCount);
-    hairY = new Float32Array(hairCount);
-    hairAngle = new Float32Array(hairCount);
-    hairVelocity = new Float32Array(hairCount);
-    hairBaseAngle = new Float32Array(hairCount);
-    hairScale = new Float32Array(hairCount);
-    hairPalette = new Uint8Array(hairCount);
-
-    for (let row = 0, index = 0; row < rows; row += 1) {
-      for (let column = 0; column < columns; column += 1, index += 1) {
-        hairX[index] = column * spacing + (Math.random() - 0.5) * spacing * 0.85;
-        hairY[index] = row * spacing + (Math.random() - 0.5) * spacing * 0.75;
-        hairAngle[index] = hairBaseAngle[index] = 0.42
-          + Math.sin(hairX[index] * 0.0045 + hairY[index] * 0.003) * 0.16
-          + (Math.random() - 0.5) * 0.14;
-        hairScale[index] = 0.86 + Math.random() * 0.32;
-        hairPalette[index] = Math.floor(Math.random() * 4);
-      }
-    }
-
-    dirty = true;
-    scheduleRender();
-  }
-
-  function scheduleRender() {
-    if (frameId) return;
-    frameId = window.requestAnimationFrame(render);
-  }
-
-  function render() {
-    frameId = 0;
-    if (!dirty) return;
-
-    const radius = pointerDown ? 165 : 130;
-    const radiusSquared = radius * radius;
-    const pointerAngle = Math.atan2(pointerVelocityY, pointerVelocityX);
-    const hasPointerMovement = Math.hypot(pointerVelocityX, pointerVelocityY) > 0.7;
-    let hasMotion = false;
-
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    context.clearRect(0, 0, width, height);
-
-    for (let index = 0; index < hairCount; index += 1) {
-      const x = hairX[index];
-      const y = hairY[index];
-      let angle = hairAngle[index];
-      let velocity = hairVelocity[index];
-      let baseAngle = hairBaseAngle[index];
-
-      if (Math.abs(x - pointerX) < radius && Math.abs(y - pointerY) < radius) {
-        const deltaX = x - pointerX;
-        const deltaY = y - pointerY;
-        const distanceSquared = deltaX * deltaX + deltaY * deltaY;
-
-        if (distanceSquared < radiusSquared) {
-          const strength = (1 - Math.sqrt(distanceSquared) / radius) * (pointerDown ? 2.2 : 1.6);
-          const targetAngle = (hasPointerMovement ? pointerAngle : Math.atan2(deltaY, deltaX)) + Math.PI / 2;
-          let difference = targetAngle - angle;
-
-          if (difference > Math.PI) difference -= Math.PI * 2;
-          else if (difference < -Math.PI) difference += Math.PI * 2;
-
-          velocity += difference * 0.34 * strength;
-          if (pointerDown) baseAngle += (targetAngle - baseAngle) * 0.16 * strength;
-        }
-      }
-
-      if (Math.abs(baseAngle - angle) > 0.002 || Math.abs(velocity) > 0.002) {
-        velocity = (velocity + (baseAngle - angle) * 0.15) * 0.74;
-        angle += velocity;
-        hairAngle[index] = angle;
-        hairVelocity[index] = velocity;
-        hairBaseAngle[index] = baseAngle;
-        hasMotion = true;
-      }
-
-      const scale = hairScale[index];
-      const cosine = Math.cos(angle) * scale;
-      const sine = Math.sin(angle) * scale;
-      context.setTransform(
-        cosine * pixelRatio,
-        sine * pixelRatio,
-        -sine * pixelRatio,
-        cosine * pixelRatio,
-        x * pixelRatio,
-        y * pixelRatio
-      );
-      const sprite = sprites[hairPalette[index]];
-      if (sprite) context.drawImage(sprite, -13, -73);
-    }
-
-    dirty = !reducedMotion && (hasMotion || pointerDown);
-    pointerVelocityX *= 0.75;
-    pointerVelocityY *= 0.75;
-
-    if (dirty) scheduleRender();
-  }
-
-  function handlePointerMove(event) {
-    if (pointerX > -500) {
-      pointerVelocityX = (event.clientX - pointerX) * 0.75;
-      pointerVelocityY = (event.clientY - pointerY) * 0.75;
-    }
-
-    pointerX = event.clientX;
-    pointerY = event.clientY;
-    dirty = true;
-    scheduleRender();
-  }
-
-  function handlePointerDown(event) {
-    pointerDown = true;
-    handlePointerMove(event);
-  }
-
-  function handlePointerUp() {
-    pointerDown = false;
-    pointerVelocityX = 0;
-    pointerVelocityY = 0;
-    dirty = true;
-    scheduleRender();
-  }
-
-  window.addEventListener('pointermove', handlePointerMove, { passive: true });
-  window.addEventListener('pointerdown', handlePointerDown, { passive: true });
-  window.addEventListener('pointerup', handlePointerUp, { passive: true });
-  window.addEventListener('pointercancel', handlePointerUp, { passive: true });
-  window.addEventListener('blur', handlePointerUp);
-  window.addEventListener('resize', resizeCanvas, { passive: true });
-
-  rebuildFur = createSprites;
-  resizeCanvas();
-  createSprites(state.darkMode);
-}
-
-function bindEvents() {
-  ELEMENTS.settingsButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setSettingsOpen(!ELEMENTS.settings.classList.contains('open'));
-  });
-
-  ELEMENTS.settingsMenu.addEventListener('click', (event) => event.stopPropagation());
-  document.addEventListener('click', (event) => {
-    if (!ELEMENTS.settings.contains(event.target)) setSettingsOpen(false);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setSettingsOpen(false);
-  });
-
-  ELEMENTS.themeButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setTheme(!state.darkMode);
-    celebrateEvent(event, ELEMENTS.themeButton);
-  });
-
-  ELEMENTS.languageButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    state.language = state.language === 'ru' ? 'en' : 'ru';
-    savePreferences();
-    applyLocale();
-    celebrateEvent(event, ELEMENTS.languageButton);
-  });
-
-  ELEMENTS.modeButtons.forEach((button) => {
-    button.addEventListener('click', (event) => {
-      state.questionCount = Number(button.dataset.count);
-      updateModeButtons();
-      savePreferences();
-      celebrateEvent(event, button);
-    });
-  });
-
-  ELEMENTS.startButton.addEventListener('click', startQuiz);
-  ELEMENTS.previousButton.addEventListener('click', goToPreviousQuestion);
-  ELEMENTS.restartButton.addEventListener('click', restartQuiz);
-  ELEMENTS.copyButton.addEventListener('click', copyResult);
-  ELEMENTS.screenshotButton.addEventListener('click', createScreenshot);
-}
-
-function initialize() {
-  ELEMENTS.body.classList.toggle('dark', state.darkMode);
-  showScreen('start');
-  initializeBackground();
-  bindEvents();
-  applyLocale();
-  setSettingsOpen(false);
-}
-
-initialize();
