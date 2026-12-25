@@ -659,7 +659,7 @@ async function createScreenshot() {
 }
 
 const SECRET_RABBIT = [
-  "Бнурамид",
+  "Кролемида",
   "Bnuramid",
   "Древний пирамидо-кролик",
   "Ancient Pyramid Bunny",
